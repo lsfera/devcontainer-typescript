@@ -3,8 +3,10 @@ services:
     image: mcr.microsoft.com/devcontainers/typescript-node:26-trixie
     environment:
       - CYPRESS_INSTALL_BINARY=0
+      - RTK_TELEMETRY_DISABLED=1
       - TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal
       - TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock
+      - MCP_GATEWAY_AUTH_TOKEN=${MCP_GATEWAY_AUTH_TOKEN:-}
       - HOST_WORKSPACE_FOLDER=${LOCAL_HOST_WORKSPACE}/ws/${WS_PROJECT:-circuit-breaker}
     volumes:
       - ../ws/${WS_PROJECT:-circuit-breaker}:/workspace:cached

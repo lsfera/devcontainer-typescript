@@ -7,7 +7,8 @@
         "source=pnpm-store,target=/usr/local/share/pnpm/store,type=volume",
         "source=/run/host-services/ssh-auth.sock,target=/ssh-agent.sock,type=bind,consistency=cached",
         "source=${localEnv:HOME}/.ssh/known_hosts,target=/home/node/.ssh/known_hosts,type=bind,consistency=cached",
-        "source=${localWorkspaceFolder}/.devcontainer/scripts,target=/scripts,type=bind,consistency=cached"
+        // Read-only: initialize.sh in here runs on the host, so the container must not edit it.
+        "source=${localWorkspaceFolder}/.devcontainer/scripts,target=/scripts,type=bind,readonly"
     ],
     "remoteEnv": {
         "LOCAL_WORKSPACE_FOLDER": "${localWorkspaceFolder}"
@@ -27,6 +28,11 @@
         5173,
         4173
     ],
+    // 8811 is the in-container relay to the host's Docker MCP gateway (post-start.sh):
+    // the host already has it, so don't forward it back.
+    "portsAttributes": {
+        "8811": { "onAutoForward": "ignore" }
+    },
     // Write the host path and the ws/<project> to mount (WS_PROJECT) to .env before compose runs
     "initializeCommand": "${localWorkspaceFolder}/.devcontainer/scripts/initialize.sh",
     "postCreateCommand": "/scripts/post-create.sh",

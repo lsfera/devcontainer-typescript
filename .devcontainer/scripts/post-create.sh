@@ -9,7 +9,7 @@ export PATH="$PNPM_HOME:$PATH"
 #######
 export DEBIAN_FRONTEND=noninteractive
 sudo apt-get update
-sudo apt-get install -y --no-install-recommends ripgrep git
+sudo apt-get install -y --no-install-recommends ripgrep git socat
 curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | bash
 sudo apt-get clean
 sudo rm -rf /var/lib/apt/lists/*

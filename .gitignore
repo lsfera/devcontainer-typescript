@@ -2,3 +2,4 @@ ws/
 .env
 .env.*
 .DS_Store
+.devcontainer/mcp-gateway.log
