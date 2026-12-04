@@ -17,7 +17,7 @@
         "SSH_AUTH_SOCK": "/ssh-agent.sock"
     },
     "features": {
-        "ghcr.io/devcontainers/features/docker-outside-of-docker:1.10.0": {
+        "ghcr.io/devcontainers/features/docker-outside-of-docker:1.10.3": {
             "moby": false
         },
         "ghcr.io/shyim/devcontainers-features/bun:0": {},
